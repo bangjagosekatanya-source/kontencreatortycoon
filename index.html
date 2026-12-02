@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Tycoon ID - Simulator Bisnis Konten Kreator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        yt: {
+                            bg: '#0f0f0f',
+                            card: '#1f1f1f',
+                            hover: '#272727',
+                            border: '#303030',
+                            red: '#ff0000',
+                            redHover: '#cc0000',
+                            blue: '#3ea6ff',
+                            green: '#2ba640',
+                            text: '#f1f1f1',
+                            subtext: '#aaaaaa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #f1f1f1;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0f0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #303030;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .glass-panel {
+            background: rgba(31, 31, 31, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #303030;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(255, 0, 0, 0.6); }
+        }
+        .btn-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-yt-red selection:text-white">
+
+    <!-- MODAL START / ONBOARDING -->
+    <div id="startModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <div class="bg-yt-card border border-yt-border rounded-2xl max-w-md w-full p-6 md:p-8 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-center w-16 h-16 rounded-2xl bg-yt-red/10 text-yt-red mx-auto mb-4 border border-yt-red/30">
+                <i class="fa-brands fa-youtube text-3xl"></i>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-extrabold text-center mb-2 tracking-tight">Creator Tycoon <span class="text-yt-red">ID</span></h1>
+            <p class="text-yt-subtext text-sm text-center mb-6">Bangun kerajaan media digitalmu dari kamar kos hingga meraih Diamond Play Button!</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-yt-subtext mb-1.5">Nama Channel Kamu</label>
+                    <input type="text" id="inputChannelName" placeholder="Contoh: Misteri Nusantara ID" maxlength="25"
+                        class="w-full bg-yt-bg border border-yt-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yt-blue transition">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-yt-subtext mb-1.5">Pilih Niche Utama</label>
+                    <div class="grid grid-cols-2 gap-2.5" id="nicheSelector">
+                        <button type="button" data-niche="Horor & Misteri" class="niche-btn active border-2 border-yt-red bg-yt-red/10 p-3 rounded-xl text-left transition flex flex-col gap-1">
+                            <span class="text-lg">👻</span>
+                            <span class="font-semibold text-sm">Horor & Misteri</span>
+                            <span class="text-[11px] text-yt-subtext">Retensi tinggi, viral malam</span>
+                        </button>
+                        <button type="button" data-niche="Gaming" class="niche-btn border border-yt-border bg-yt-bg hover:bg-yt-hover p-3 rounded-xl text-left transition flex flex-col gap-1">
+                            <span class="text-lg">🎮</span>
+                            <span class="font-semibold text-sm">Gaming</span>
+                            <span class="text-[11px] text-yt-subtext">Subs cepat, butuh PC kuat</span>
+                        </button>
+                        <button type="button" data-niche="Edukasi & Sejarah" class="niche-btn border border-yt-border bg-yt-bg hover:bg-yt-hover p-3 rounded-xl text-left transition flex flex-col gap-1">
+                            <span class="text-lg">📜</span>
+                            <span class="font-semibold text-sm">Edukasi & Sejarah</span>
+                            <span class="text-[11px] text-yt-subtext">CPM AdSense tinggi</span>
+                        </button>
+                        <button type="button" data-niche="Teknologi" class="niche-btn border border-yt-border bg-yt-bg hover:bg-yt-hover p-3 rounded-xl text-left transition flex flex-col gap-1">
+                            <span class="text-lg">📱</span>
+                            <span class="font-semibold text-sm">Teknologi & AI</span>
+                            <span class="text-[11px] text-yt-subtext">Sponsor mewah & mahal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="w-full mt-4 bg-yt-red hover:bg-yt-redHover text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg flex items-center justify-center gap-2 btn-glow">
+                    <i class="fa-solid fa-play"></i> Mulai Karir Kreator
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- EVENT / SPONSORSHIP MODAL -->
+    <div id="eventModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-yt-card border border-yt-border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div id="eventIcon" class="w-12 h-12 rounded-xl bg-yt-blue/10 text-yt-blue flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3 id="eventTitle" class="text-xl font-bold mb-2">Judul Event</h3>
+            <p id="eventDesc" class="text-sm text-yt-subtext mb-6 leading-relaxed">Deskripsi event...</p>
+            <div id="eventActions" class="flex flex-col sm:flex-row gap-2.5">
+                <!-- Tombol aksi dinamis -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP NAVBAR (YOUTUBE STUDIO STYLE) -->
+    <header class="sticky top-0 z-30 bg-yt-bg/95 backdrop-blur-md border-b border-yt-border px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Channel Info -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yt-red to-orange-500 flex items-center justify-center font-bold text-lg shadow-md" id="channelAvatar">
+                    C
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 id="displayChannelName" class="font-bold text-base sm:text-lg leading-tight">Nama Channel</h2>
+                        <span id="verifiedBadge" class="hidden text-yt-subtext text-xs" title="Terverifikasi (100K+ Subs)">
+                            <i class="fa-solid fa-circle-check text-yt-blue"></i>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-yt-subtext">
+                        <span id="displayNiche" class="bg-yt-hover px-2 py-0.5 rounded-md text-white/80">Niche</span>
+                        <span>•</span>
+                        <span class="font-medium text-yt-blue"><i class="fa-regular fa-calendar mr-1"></i>Hari ke-<span id="statDay">1</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Metrics Bar -->
+            <div class="flex items-center gap-2 sm:gap-4 overflow-x-auto pb-1 sm:pb-0 w-full sm:w-auto justify-between sm:justify-end">
+                <!-- Saldo -->
+                <div class="bg-yt-card border border-yt-border px-3 py-1.5 rounded-xl flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-yt-green/15 text-yt-green flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-yt-subtext uppercase font-semibold">Saldo</div>
+                        <div id="statMoney" class="text-xs sm:text-sm font-bold text-yt-green">Rp 500.000</div>
+                    </div>
+                </div>
+
+                <!-- Subscribers -->
+                <div class="bg-yt-card border border-yt-border px-3 py-1.5 rounded-xl flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-yt-red/15 text-yt-red flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-yt-subtext uppercase font-semibold">Subscribers</div>
+                        <div id="statSubs" class="text-xs sm:text-sm font-bold">0</div>
+                    </div>
+                </div>
+
+                <!-- Energi -->
+                <div class="bg-yt-card border border-yt-border px-3 py-1.5 rounded-xl flex items-center gap-2 min-w-[110px]">
+                    <div class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="w-full">
+                        <div class="flex justify-between text-[10px] text-yt-subtext uppercase font-semibold">
+                            <span>Energi</span>
+                            <span id="statEnergyText" class="text-amber-400">100%</span>
+                        </div>
+                        <div class="w-full bg-yt-bg h-1.5 rounded-full mt-1 overflow-hidden">
+                            <div id="statEnergyBar" class="bg-amber-400 h-full transition-all duration-300" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT LAYOUT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <!-- LEFT COLUMN: STUDIO PRODUKSI & AKSI (7 Cols) -->
+        <div class="lg:col-span-7 space-y-5">
+            
+            <!-- Navigasi Tab Mobile/Desktop -->
+            <div class="flex bg-yt-card p-1 rounded-xl border border-yt-border">
+                <button onclick="switchTab('studio')" id="tabBtn-studio" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold bg-yt-hover text-white transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-video text-yt-red"></i> Studio Konten
+                </button>
+                <button onclick="switchTab('shop')" id="tabBtn-shop" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold text-yt-subtext hover:text-white transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-store text-yt-blue"></i> Upgrade & Tim
+                </button>
+                <button onclick="switchTab('analytics')" id="tabBtn-analytics" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold text-yt-subtext hover:text-white transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-trophy text-amber-400"></i> Pencapaian
+                </button>
+            </div>
+
+            <!-- TAB 1: STUDIO PRODUKSI -->
+            <div id="tab-studio" class="space-y-5">
+                <div class="bg-yt-card border border-yt-border rounded-2xl p-5 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-clapperboard text-yt-red"></i> Buat Konten Baru
+                        </h3>
+                        <span class="text-xs bg-yt-bg border border-yt-border px-2.5 py-1 rounded-lg text-yt-subtext">
+                            Reputasi: <strong id="statReputation" class="text-white">50%</strong>
+                        </span>
+                    </div>
+
+                    <!-- Pilih Format -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-yt-subtext mb-2">1. Format Video</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="selectFormat('long')" id="fmt-long" class="border-2 border-yt-red bg-yt-red/10 p-3.5 rounded-xl text-left transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-sm flex items-center gap-1.5"><i class="fa-brands fa-youtube text-yt-red"></i> Video Panjang (16:9)</span>
+                                    <span class="text-[10px] bg-yt-red text-white px-1.5 py-0.5 rounded font-bold">AdSense Tinggi</span>
+                                </div>
+                                <p class="text-xs text-yt-subtext">Durasi 10-20 menit. Butuh energi lebih besar, tapi penghasilan AdSense & views jangka panjang tinggi.</p>
+                            </button>
+
+                            <button type="button" onclick="selectFormat('short')" id="fmt-short" class="border border-yt-border bg-yt-bg hover:bg-yt-hover p-3.5 rounded-xl text-left transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-mobile-screen text-yt-blue"></i> Shorts / TikTok (9:16)</span>
+                                    <span class="text-[10px] bg-yt-blue text-black px-1.5 py-0.5 rounded font-bold">Viral Cepat</span>
+                                </div>
+                                <p class="text-xs text-yt-subtext">Durasi 60 detik. Hemat energi, cepat mendatangkan subscriber baru, AdSense lebih kecil.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Judul Konten -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-yt-subtext mb-2">2. Judul Video (Hook)</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="videoTitleInput" placeholder="Ketik judul menarik atau klik tombol ide..." 
+                                class="flex-1 bg-yt-bg border border-yt-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-yt-blue">
+                            <button type="button" onclick="generateTitle()" class="bg-yt-hover hover:bg-neutral-700 border border-yt-border px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shrink-0" title="Generate Ide Judul Viral">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Ide Judul
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kualitas Produksi Sliders -->
+                    <div class="mb-5 bg-yt-bg border border-yt-border rounded-xl p-4 space-y-3.5">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-yt-subtext">3. Fokus Kualitas Produksi</span>
+                            <span class="text-xs text-amber-400 font-semibold">Estimasi Energi: -<span id="estEnergyCost">35</span>%</span>
+                        </div>
+
+                        <!-- Riset & Naskah -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span><i class="fa-solid fa-pen-nib text-purple-400 mr-1"></i> Riset Naskah & Storytelling</span>
+                                <span id="valScript" class="font-bold text-purple-400">Level 2</span>
+                            </div>
+                            <input type="range" id="sliderScript" min="1" max="5" value="2" oninput="updateProductionCost()" class="w-full accent-purple-500 cursor-pointer">
+                        </div>
+
+                        <!-- Visual & Editing -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span><i class="fa-solid fa-film text-yt-blue mr-1"></i> Kualitas Visual, Audio & Editing</span>
+                                <span id="valEdit" class="font-bold text-yt-blue">Level 2</span>
+                            </div>
+                            <input type="range" id="sliderEdit" min="1" max="5" value="2" oninput="updateProductionCost()" class="w-full accent-yt-blue cursor-pointer">
+                        </div>
+
+                        <!-- SEO & Thumbnail -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span><i class="fa-solid fa-image text-yt-green mr-1"></i> Thumbnail Clickbait & SEO</span>
+                                <span id="valSeo" class="font-bold text-yt-green">Level 2</span>
+                            </div>
+                            <input type="range" id="sliderSeo" min="1" max="5" value="2" oninput="updateProductionCost()" class="w-full accent-yt-green cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button id="btnProduce" onclick="produceVideo()" class="flex-1 bg-yt-red hover:bg-yt-redHover text-white font-bold py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Produksi & Upload Video
+                        </button>
+                        <button onclick="restAction()" class="bg-yt-hover hover:bg-neutral-700 border border-yt-border text-white font-semibold py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-mug-hot text-amber-400"></i> Istirahat (+Energi)
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar Produksi (Hidden by default) -->
+                    <div id="productionProgressBox" class="hidden mt-4 bg-yt-bg border border-yt-border rounded-xl p-4">
+                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                            <span id="progressStatusText" class="text-yt-blue"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Merender video...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="w-full bg-yt-card h-2.5 rounded-full overflow-hidden">
+                            <div id="progressBarFill" class="bg-gradient-to-r from-yt-red to-amber-500 h-full transition-all duration-150" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HASIL VIDEO TERAKHIR & KOMENTAR NETIZEN -->
+                <div id="latestVideoCard" class="hidden bg-yt-card border border-yt-border rounded-2xl p-5 shadow-lg">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-yt-green bg-yt-green/10 px-2.5 py-1 rounded-md">
+                            <i class="fa-solid fa-chart-line mr-1"></i> Performa Upload Terakhir
+                        </span>
+                        <span id="lastVideoFormatBadge" class="text-xs text-yt-subtext">16:9 Long Video</span>
+                    </div>
+                    <h4 id="lastVideoTitle" class="font-bold text-base mb-3 text-white">Judul Video Terakhir</h4>
+                    
+                    <div class="grid grid-cols-3 gap-2.5 mb-4">
+                        <div class="bg-yt-bg p-3 rounded-xl border border-yt-border text-center">
+                            <div class="text-[11px] text-yt-subtext">Views</div>
+                            <div id="lastVideoViews" class="font-bold text-sm sm:text-base text-white">+0</div>
+                        </div>
+                        <div class="bg-yt-bg p-3 rounded-xl border border-yt-border text-center">
+                            <div class="text-[11px] text-yt-subtext">Subscriber Baru</div>
+                            <div id="lastVideoSubs" class="font-bold text-sm sm:text-base text-yt-blue">+0</div>
+                        </div>
+                        <div class="bg-yt-bg p-3 rounded-xl border border-yt-border text-center">
+                            <div class="text-[11px] text-yt-subtext">Pendapatan</div>
+                            <div id="lastVideoEarn" class="font-bold text-sm sm:text-base text-yt-green">+Rp 0</div>
+                        </div>
+                    </div>
+
+                    <!-- Komentar Netizen -->
+                    <div class="bg-yt-bg border border-yt-border rounded-xl p-3.5">
+                        <div class="text-xs font-semibold text-yt-subtext mb-2 flex items-center gap-1.5">
+                            <i class="fa-regular fa-comments"></i> Komentar Teratas Netizen
+                        </div>
+                        <div id="commentsList" class="space-y-2.5 text-xs">
+                            <!-- Komentar dinamis -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: UPGRADE PERALATAN & REKRUT TIM -->
+            <div id="tab-shop" class="hidden space-y-5">
+                <!-- Peralatan Studio -->
+                <div class="bg-yt-card border border-yt-border rounded-2xl p-5">
+                    <h3 class="font-bold text-lg mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-microphone-lines text-yt-blue"></i> Upgrade Peralatan Studio
+                    </h3>
+                    <p class="text-xs text-yt-subtext mb-4">Peralatan canggih meningkatkan batas kualitas video dan multiplier AdSense.</p>
+                    <div id="gearList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+
+                <!-- Rekrut Tim -->
+                <div class="bg-yt-card border border-yt-border rounded-2xl p-5">
+                    <h3 class="font-bold text-lg mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-users-gear text-purple-400"></i> Rekrut Tim Produksi
+                    </h3>
+                    <p class="text-xs text-yt-subtext mb-4">Tim profesional memangkas konsumsi energimu saat membuat konten.</p>
+                    <div id="teamList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: PENCAPAIAN & PLAY BUTTONS -->
+            <div id="tab-analytics" class="hidden space-y-5">
+                <div class="bg-yt-card border border-yt-border rounded-2xl p-5">
+                    <h3 class="font-bold text-lg mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-award text-amber-400"></i> Koleksi YouTube Creator Awards
+                    </h3>
+                    <p class="text-xs text-yt-subtext mb-4">Capai target subscriber untuk membuka trofi bergengsi dan bonus uang tunai!</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="playButtonsGrid">
+                        <!-- Silver -->
+                        <div id="award-silver" class="bg-yt-bg border border-yt-border rounded-xl p-4 text-center opacity-50 transition">
+                            <div class="w-14 h-16 mx-auto mb-2 rounded-lg bg-gradient-to-b from-gray-200 to-gray-500 flex items-center justify-center shadow-inner border border-white/40">
+                                <i class="fa-solid fa-play text-gray-800 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-sm">Silver Play Button</h4>
+                            <p class="text-xs text-yt-subtext mt-0.5">100.000 Subscribers</p>
+                            <span class="inline-block mt-2 text-[10px] px-2 py-0.5 rounded bg-yt-card text-yt-subtext status-badge">Terkunci</span>
+                        </div>
+
+                        <!-- Gold -->
+                        <div id="award-gold" class="bg-yt-bg border border-yt-border rounded-xl p-4 text-center opacity-50 transition">
+                            <div class="w-14 h-16 mx-auto mb-2 rounded-lg bg-gradient-to-b from-yellow-300 to-amber-600 flex items-center justify-center shadow-inner border border-yellow-200/50">
+                                <i class="fa-solid fa-play text-amber-950 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-amber-300">Gold Play Button</h4>
+                            <p class="text-xs text-yt-subtext mt-0.5">1.000.000 Subscribers</p>
+                            <span class="inline-block mt-2 text-[10px] px-2 py-0.5 rounded bg-yt-card text-yt-subtext status-badge">Terkunci</span>
+                        </div>
+
+                        <!-- Diamond -->
+                        <div id="award-diamond" class="bg-yt-bg border border-yt-border rounded-xl p-4 text-center opacity-50 transition">
+                            <div class="w-14 h-16 mx-auto mb-2 rounded-lg bg-gradient-to-b from-cyan-200 via-blue-400 to-indigo-600 flex items-center justify-center shadow-inner border border-white/60">
+                                <i class="fa-solid fa-gem text-white text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-cyan-300">Diamond Play Button</h4>
+                            <p class="text-xs text-yt-subtext mt-0.5">10.000.000 Subscribers</p>
+                            <span class="inline-block mt-2 text-[10px] px-2 py-0.5 rounded bg-yt-card text-yt-subtext status-badge">Terkunci</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistik Keseluruhan -->
+                <div class="bg-yt-card border border-yt-border rounded-2xl p-5">
+                    <h3 class="font-bold text-base mb-3">Ringkasan Karir Channel</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        <div class="bg-yt-bg p-3 rounded-xl border border-yt-border">
+                            <div class="text-xs text-yt-subtext">Total Views</div>
+                            <div id="totalViewsStat" class="font-bold text-base mt-1">0</div>
+                        </div>
+                        <div class="bg-yt-bg p-3 rounded-xl border border-yt-border">
+                            <div class="text-xs text-yt-subtext">Total Video</div>
+                            <div id="totalVideosStat" class="font-bold text-base mt-1">0</div>
+                        </div>
+                        <div class="bg-yt-bg p-3 rounded-xl border border-yt-border">
+                            <div class="text-xs text-yt-subtext">Total Pendapatan</div>
+                            <div id="totalEarnedStat" class="font-bold text-sm mt-1 text-yt-green">Rp 0</div>
+                        </div>
+                        <div class="bg-yt-bg p-3 rounded-xl border border-yt-border">
+                            <div class="text-xs text-yt-subtext">Status Monetisasi</div>
+                            <div id="monetizationStatus" class="font-bold text-xs mt-1.5 text-amber-400">Belum Aktif (1K Subs)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: GRAFIK, SPONSOR & RIWAYAT VIDEO (5 Cols) -->
+        <div class="lg:col-span-5 space-y-5">
+            
+            <!-- Kotak Tawaran Sponsorship -->
+            <div class="bg-yt-card border border-yt-border rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-base flex items-center gap-2">
+                        <i class="fa-solid fa-handshake text-yt-green"></i> Tawaran Endorse / Sponsor
+                    </h3>
+                    <span id="sponsorBadge" class="text-[11px] bg-yt-bg px-2 py-0.5 rounded text-yt-subtext">Menunggu Tawaran</span>
+                </div>
+                <div id="sponsorBox" class="bg-yt-bg border border-yt-border rounded-xl p-4 text-center">
+                    <p class="text-xs text-yt-subtext">Terus upload video dan kumpulkan subscriber. Brand akan menghubungimu untuk kerjasama berbayar!</p>
+                </div>
+            </div>
+
+            <!-- Grafik Pertumbuhan Sederhana -->
+            <div class="bg-yt-card border border-yt-border rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-base flex items-center gap-2">
+                        <i class="fa-solid fa-chart-area text-yt-blue"></i> Grafik Pertumbuhan Views
+                    </h3>
+                    <span class="text-[11px] text-yt-subtext">7 Upload Terakhir</span>
+                </div>
+                <div class="h-36 bg-yt-bg border border-yt-border rounded-xl p-3 flex items-end justify-between gap-2" id="viewsChartContainer">
+                    <div class="w-full text-center text-xs text-yt-subtext my-auto">Belum ada data video yang diupload.</div>
+                </div>
+            </div>
+
+            <!-- Riwayat Video Terupload -->
+            <div class="bg-yt-card border border-yt-border rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-base flex items-center gap-2">
+                        <i class="fa-solid fa-list-ul text-yt-subtext"></i> Konten Channel Terbaru
+                    </h3>
+                    <span id="videoCountBadge" class="text-xs text-yt-subtext">0 Video</span>
+                </div>
+                <div id="videoHistoryList" class="space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
+                    <div class="text-center py-8 text-xs text-yt-subtext bg-yt-bg rounded-xl border border-yt-border">
+                        Belum ada video. Mulai buat konten pertamamu di Studio!
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- JAVASCRIPT GAME ENGINE -->
+    <script>
+        // --- GAME STATE ---
+        const gameState = {
+            channelName: "Kreator Nusantara",
+            niche: "Horor & Misteri",
+            money: 500000, // Modal awal Rp 500.000
+            totalEarned: 0,
+            subs: 0,
+            totalViews: 0,
+            energy: 100,
+            reputation: 50, // 0 - 100%
+            day: 1,
+            selectedFormat: 'long', // 'long' | 'short'
+            isProducing: false,
+            videos: [],
+            activeSponsor: null,
+            awards: {
+                silver: false,
+                gold: false,
+                diamond: false
+            },
+            gear: [
+                { id: 'mic', name: 'Mikrofon Kondensor Pro', desc: 'Audio jernih, naikkan retensi +15%', level: 0, maxLevel: 5, baseCost: 350000, icon: 'fa-microphone' },
+                { id: 'pc', name: 'PC Editing & AI Generator', desc: 'Render cepat & visual tajam +20%', level: 0, maxLevel: 5, baseCost: 800000, icon: 'fa-desktop' },
+                { id: 'cam', name: 'Kamera & Pencahayaan Studio', desc: 'Tampilan sinematik +15% Views', level: 0, maxLevel: 5, baseCost: 600000, icon: 'fa-video' },
+                { id: 'seo', name: 'Tools Riset Algoritma VIP', desc: 'Peluang masuk Trending +25%', level: 0, maxLevel: 5, baseCost: 450000, icon: 'fa-magnifying-glass-chart' }
+            ],
+            team: [
+                { id: 'writer', name: 'Penulis Naskah Kreatif', desc: 'Kurangi biaya energi riset -5%', hired: false, cost: 1500000, dailySalary: 50000, icon: 'fa-feather-pointed' },
+                { id: 'editor', name: 'Video Editor Handal', desc: 'Kurangi energi editing -8% & +Kualitas', hired: false, cost: 2500000, dailySalary: 80000, icon: 'fa-scissors' },
+                { id: 'thumb', name: 'Desainer Thumbnail Pro', desc: 'Naikkan CTR & Views +25%', hired: false, cost: 1200000, dailySalary: 40000, icon: 'fa-palette' },
+                { id: 'manager', name: 'Manajer Talent & Brand', desc: 'Tawaran sponsor lebih sering & mahal', hired: false, cost: 3500000, dailySalary: 100000, icon: 'fa-briefcase' }
+            ]
+        };
+
+        // --- DATABASE IDE JUDUL PER NICHE ---
+        const titleTemplates = {
+            "Horor & Misteri": [
+                "Misteri Kamar 308 Pelabuhan Ratu: Janji Mistis Pantai Selatan",
+                "Jangan Pernah Menoleh ke Belakang Saat Lewat Jembatan Ini!",
+                "Kisah Nyata Pendaki Tersesat di Pasar Gaib Gunung Lawu",
+                "Penelusuran Rumah Kosong Peninggalan Belanda Jam 3 Pagi",
+                "Teror Ketukan Pintu Tengah Malam di Kos-kosan Tua",
+                "Rahasia Tersembunyi di Balik Lukisan Tua Keraton"
+            ],
+            "Gaming": [
+                "Tamat Dalam 1 Malam! Game Horor Lokal Terseram Tahun Ini",
+                "Cobain Build Tersakit Auto Win Streak di Ranked!",
+                "Reaksi Kocak Mabar Bareng Subscriber Sampai Subuh",
+                "Rahasia Easter Egg yang Jarang Diketahui Pemain Pro",
+                "Tantangan Tanpa Kena Damage Sama Sekali! Mustahil?"
+            ],
+            "Edukasi & Sejarah": [
+                "Sejarah Tersembunyi Kerajaan Nusantara yang Jarang Dibahas",
+                "Bagaimana Kehidupan Masyarakat Pesisir Jawa Abad ke-16?",
+                "Fakta Ilmiah di Balik Fenomena Alam Paling Langka",
+                "Kesalahan Sejarah yang Sering Kita Percaya Selama Ini",
+                "Mengungkap Teknologi Canggih Peradaban Kuno Indonesia"
+            ],
+            "Teknologi": [
+                "Review Jujur HP Flagship Terbaru Setelah 30 Hari Pemakaian!",
+                "Cara Membuat Konten Sinematik Cuma Modal AI Gratis",
+                "Setup Meja Kerja Minimalis Kreator Budget Pelajar",
+                "5 Aplikasi Rahasia yang Bikin Produktivitas Naik 10x Lipat",
+                "Apakah AI Akan Menggantikan Pekerjaan Kreator di Masa Depan?"
+            ]
+        };
+
+        // --- FORMATTER RUPIAH & ANGKA ---
+        function formatRupiah(angka) {
+            return 'Rp ' + Math.floor(angka).toLocaleString('id-ID');
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(2) + ' Jt';
+            if (num >= 1000) return (num / 1000).toFixed(1) + ' Rb';
+            return Math.floor(num).toString();
+        }
+
+        // --- ONBOARDING / START GAME ---
+        document.querySelectorAll('.niche-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.niche-btn').forEach(b => {
+                    b.classList.remove('border-2', 'border-yt-red', 'bg-yt-red/10');
+                    b.classList.add('border', 'border-yt-border', 'bg-yt-bg');
+                });
+                btn.classList.remove('border', 'border-yt-border', 'bg-yt-bg');
+                btn.classList.add('border-2', 'border-yt-red', 'bg-yt-red/10');
+                gameState.niche = btn.dataset.niche;
+            });
+        });
+
+        function startGame() {
+            const inputName = document.getElementById('inputChannelName').value.trim();
+            if (inputName) {
+                gameState.channelName = inputName;
+            }
+            document.getElementById('displayChannelName').textContent = gameState.channelName;
+            document.getElementById('displayNiche').textContent = gameState.niche;
+            document.getElementById('channelAvatar').textContent = gameState.channelName.charAt(0).toUpperCase();
+            
+            document.getElementById('startModal').classList.add('hidden');
+            generateTitle();
+            renderShop();
+            updateUI();
+            showToast(`Selamat datang, ${gameState.channelName}! Mulai buat video pertamamu.`, 'info');
+        }
+
+        // --- NAVIGATION TABS ---
+        function switchTab(tabName) {
+            ['studio', 'shop', 'analytics'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tabBtn-${t}`);
+                btn.classList.remove('bg-yt-hover', 'text-white');
+                btn.classList.add('text-yt-subtext');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+            activeBtn.classList.add('bg-yt-hover', 'text-white');
+            activeBtn.classList.remove('text-yt-subtext');
+        }
+
+        // --- PRODUCTION SETTINGS ---
+        function selectFormat(fmt) {
+            gameState.selectedFormat = fmt;
+            const btnLong = document.getElementById('fmt-long');
+            const btnShort = document.getElementById('fmt-short');
+
+            if (fmt === 'long') {
+                btnLong.className = 'border-2 border-yt-red bg-yt-red/10 p-3.5 rounded-xl text-left transition';
+                btnShort.className = 'border border-yt-border bg-yt-bg hover:bg-yt-hover p-3.5 rounded-xl text-left transition';
+            } else {
+                btnShort.className = 'border-2 border-yt-blue bg-yt-blue/10 p-3.5 rounded-xl text-left transition';
+                btnLong.className = 'border border-yt-border bg-yt-bg hover:bg-yt-hover p-3.5 rounded-xl text-left transition';
+            }
+            updateProductionCost();
+        }
+
+        function generateTitle() {
+            const list = titleTemplates[gameState.niche] || titleTemplates["Horor & Misteri"];
+            const randomTitle = list[Math.floor(Math.random() * list.length)];
+            document.getElementById('videoTitleInput').value = randomTitle;
+        }
+
+        function calculateEnergyCost() {
+            const s = parseInt(document.getElementById('sliderScript').value);
+            const e = parseInt(document.getElementById('sliderEdit').value);
+            const seo = parseInt(document.getElementById('sliderSeo').value);
+
+            let baseCost = gameState.selectedFormat === 'long' ? 20 : 10;
+            let sliderCost = (s + e + seo) * (gameState.selectedFormat === 'long' ? 3 : 2);
+            
+            // Pengurangan energi dari Tim
+            let discount = 0;
+            if (gameState.team.find(t => t.id === 'writer').hired) discount += 5;
+            if (gameState.team.find(t => t.id === 'editor').hired) discount += 8;
+
+            return Math.max(8, baseCost + sliderCost - discount);
+        }
+
+        function updateProductionCost() {
+            document.getElementById('valScript').textContent = 'Level ' + document.getElementById('sliderScript').value;
+            document.getElementById('valEdit').textContent = 'Level ' + document.getElementById('sliderEdit').value;
+            document.getElementById('valSeo').textContent = 'Level ' + document.getElementById('sliderSeo').value;
+            document.getElementById('estEnergyCost').textContent = calculateEnergyCost();
+        }
+
+        // --- PRODUCE & UPLOAD VIDEO ---
+        function produceVideo() {
+            if (gameState.isProducing) return;
+
+            const titleInput = document.getElementById('videoTitleInput').value.trim();
+            if (!titleInput) {
+                showToast('Masukkan judul video terlebih dahulu!', 'error');
+                return;
+            }
+
+            const energyCost = calculateEnergyCost();
+            if (gameState.energy < energyCost) {
+                showToast(`Energi tidak cukup! Butuh ${energyCost}%, silakan Istirahat dulu.`, 'error');
+                return;
+            }
+
+            gameState.isProducing = true;
+            gameState.energy -= energyCost;
+            updateUI();
+
+            const btnProduce = document.getElementById('btnProduce');
+            btnProduce.disabled = true;
+            btnProduce.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const progressBox = document.getElementById('productionProgressBox');
+            const progressFill = document.getElementById('progressBarFill');
+            const progressText = document.getElementById('progressStatusText');
+            const progressPercent = document.getElementById('progressPercent');
+
+            progressBox.classList.remove('hidden');
+            let progress = 0;
+
+            const steps = [
+                "Menulis naskah & hook pembuka...",
+                "Merekam audio & visual...",
+                "Proses editing & color grading...",
+                "Membuat thumbnail & optimasi SEO...",
+                "Mengupload ke server..."
+            ];
+
+            const interval = setInterval(() => {
+                progress += 10;
+                progressFill.style.width = progress + '%';
+                progressPercent.textContent = progress + '%';
+                
+                const stepIdx = Math.min(steps.length - 1, Math.floor((progress / 100) * steps.length));
+                progressText.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> ${steps[stepIdx]}`;
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        finalizeVideoUpload(titleInput);
+                        progressBox.classList.add('hidden');
+                        progressFill.style.width = '0%';
+                        btnProduce.disabled = false;
+                        btnProduce.classList.remove('opacity-50', 'cursor-not-allowed');
+                        gameState.isProducing = false;
+                    }, 300);
+                }
+            }, 150);
+        }
+
+        function finalizeVideoUpload(title) {
+            const s = parseInt(document.getElementById('sliderScript').value);
+            const e = parseInt(document.getElementById('sliderEdit').value);
+            const seo = parseInt(document.getElementById('sliderSeo').value);
+            const qualityScore = (s + e + seo) / 15; // 0.2 to 1.0
+
+            // Bonus dari Gear & Tim
+            const micLvl = gameState.gear.find(g => g.id === 'mic').level;
+            const pcLvl = gameState.gear.find(g => g.id === 'pc').level;
+            const camLvl = gameState.gear.find(g => g.id === 'cam').level;
+            const seoLvl = gameState.gear.find(g => g.id === 'seo').level;
+            const hasThumbDesigner = gameState.team.find(t => t.id === 'thumb').hired;
+
+            const gearMultiplier = 1 + (micLvl * 0.15) + (pcLvl * 0.20) + (camLvl * 0.15) + (seoLvl * 0.25) + (hasThumbDesigner ? 0.25 : 0);
+
+            // Peluang Viral
+            const viralRoll = Math.random();
+            let viralMultiplier = 1;
+            let isViral = false;
+            if (viralRoll > (0.88 - (seoLvl * 0.03))) {
+                viralMultiplier = 3.5 + Math.random() * 4;
+                isViral = true;
+            }
+
+            // Kalkulasi Views
+            const baseAudience = Math.max(150, gameState.subs * (gameState.selectedFormat === 'short' ? 0.45 : 0.25));
+            const randomFactor = 0.7 + Math.random() * 0.6;
+            let views = Math.floor(baseAudience * (0.5 + qualityScore) * gearMultiplier * viralMultiplier * randomFactor);
+            
+            if (gameState.selectedFormat === 'short') {
+                views = Math.floor(views * 1.8); // Shorts lebih mudah dapat views
+            }
+
+            // Kalkulasi Subscribers Baru
+            const conversionRate = (gameState.selectedFormat === 'short' ? 0.035 : 0.05) * qualityScore * (gameState.reputation / 50);
+            const newSubs = Math.max(2, Math.floor(views * conversionRate));
+
+            // Kalkulasi AdSense (Hanya aktif jika subs >= 1000 atau dapat bonus pemula kecil)
+            let earnings = 0;
+            const cpm = gameState.niche === 'Teknologi' || gameState.niche === 'Edukasi & Sejarah' ? 14000 : 9500;
+            if (gameState.subs >= 1000) {
+                const formatCPM = gameState.selectedFormat === 'long' ? cpm : cpm * 0.18;
+                earnings = Math.floor((views / 1000) * formatCPM * (1 + pcLvl * 0.1));
+            } else {
+                // Monetisasi awal kecil (saweran / dana kreator pemula)
+                earnings = Math.floor((views / 1000) * 1500);
+            }
+
+            // Update State
+            gameState.views += views;
+            gameState.totalViews += views;
+            gameState.subs += newSubs;
+            gameState.money += earnings;
+            gameState.totalEarned += earnings;
+            gameState.day += 1;
+
+            // Gaji harian tim jika ada
+            let dailySalaryTotal = 0;
+            gameState.team.forEach(t => {
+                if (t.hired) dailySalaryTotal += t.dailySalary;
+            });
+            if (dailySalaryTotal > 0) {
+                gameState.money = Math.max(0, gameState.money - dailySalaryTotal);
+            }
+
+            // Reputasi naik sedikit jika kualitas bagus
+            if (qualityScore >= 0.6) {
+                gameState.reputation = Math.min(100, gameState.reputation + 2);
+            } else {
+                gameState.reputation = Math.max(10, gameState.reputation - 1);
+            }
+
+            // Simpan ke Riwayat Video
+            const videoRecord = {
+                title,
+                format: gameState.selectedFormat,
+                views,
+                subs: newSubs,
+                earnings,
+                isViral,
+                day: gameState.day - 1
+            };
+            gameState.videos.unshift(videoRecord);
+
+            // Tampilkan Card Hasil Terakhir
+            showLatestVideoResult(videoRecord, qualityScore);
+            
+            if (isViral) {
+                showToast(`🔥 VIDEO VIRAL! "${title}" tembus ${formatNumber(views)} views!`, 'success');
+            } else {
+                showToast(`Video berhasil diupload! +${formatNumber(views)} views`, 'info');
+            }
+
+            // Cek Milestone, Sponsor & Event Acak
+            checkMilestones();
+            triggerRandomEventsAndSponsors();
+            generateTitle(); // Siapkan ide judul baru
+            updateUI();
+        }
+
+        function showLatestVideoResult(video, qualityScore) {
+            const card = document.getElementById('latestVideoCard');
+            card.classList.remove('hidden');
+            
+            document.getElementById('lastVideoTitle').textContent = video.title + (video.isViral ? ' 🔥 [TRENDING]' : '');
+            document.getElementById('lastVideoFormatBadge').textContent = video.format === 'long' ? '16:9 Video Panjang' : '9:16 Shorts';
+            document.getElementById('lastVideoViews').textContent = '+' + formatNumber(video.views);
+            document.getElementById('lastVideoSubs').textContent = '+' + formatNumber(video.subs);
+            document.getElementById('lastVideoEarn').textContent = '+' + formatRupiah(video.earnings);
+
+            // Generate Komentar Netizen Realistis
+            const commentsContainer = document.getElementById('commentsList');
+            commentsContainer.innerHTML = '';
+
+            const goodComments = [
+                { user: "@RizkyPratama99", text: "Merinding banget pas dengerin narasinya pakai headset tengah malam! 🔥" },
+                { user: "@SitiNurhaliza_ID", text: "Editingnya makin ke sini makin niat banget bang, berasa nonton dokumenter!" },
+                { user: "@BudiSantoso", text: "Hadir sebelum 1 juta subscriber! Semangat terus bikin konten berkualitas." },
+                { user: "@NisaAulia", text: "Baru kali ini nonton video durasi panjang nggak kerasa sama sekali saking serunya." }
+            ];
+
+            const midComments = [
+                { user: "@NetizenKritis", text: "Kontennya udah bagus sih, cuma audionya agak kecil dikit bang, coba upgrade mic." },
+                { user: "@PengamatYT", text: "Thumbnail-nya udah bikin penasaran, lanjutkan part 2-nya!" },
+                { user: "@WargaLokal", text: "Akhirnya ada yang bahas topik ini dengan bahasa yang santai dan gampang dipahami." }
+            ];
+
+            const selectedPool = qualityScore >= 0.6 ? goodComments : midComments;
+            // Ambil 2 komentar acak
+            const shuffled = [...selectedPool].sort(() => 0.5 - Math.random()).slice(0, 2);
+
+            shuffled.forEach(c => {
+                commentsContainer.innerHTML += `
+                    <div class="flex items-start gap-2 bg-yt-card p-2.5 rounded-lg border border-yt-border/60">
+                        <div class="w-6 h-6 rounded-full bg-yt-blue/20 text-yt-blue flex items-center justify-center font-bold text-[10px] shrink-0">
+                            ${c.user.charAt(1).toUpperCase()}
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white/90 text-[11px]">${c.user}</div>
+                            <div class="text-yt-subtext text-xs mt-0.5">${c.text}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- REST ACTION ---
+        function restAction() {
+            if (gameState.energy >= 100) {
+                showToast('Energimu sudah penuh (100%)!', 'info');
+                return;
+            }
+            gameState.energy = Math.min(100, gameState.energy + 45);
+            gameState.day += 1;
+            updateUI();
+            showToast('Kamu beristirahat & tidur nyenyak. Energi pulih +45%!', 'success');
+        }
+
+        // --- SHOP & TEAM SYSTEM ---
+        function renderShop() {
+            const gearContainer = document.getElementById('gearList');
+            gearContainer.innerHTML = '';
+
+            gameState.gear.forEach(item => {
+                const currentCost = Math.floor(item.baseCost * Math.pow(1.6, item.level));
+                const isMax = item.level >= item.maxLevel;
+
+                gearContainer.innerHTML += `
+                    <div class="bg-yt-bg border border-yt-border rounded-xl p-3.5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <div class="w-8 h-8 rounded-lg bg-yt-blue/10 text-yt-blue flex items-center justify-center text-sm">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                </div>
+                                <span class="text-[11px] font-bold bg-yt-card px-2 py-0.5 rounded text-yt-blue">Lvl ${item.level}/${item.maxLevel}</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-white">${item.name}</h4>
+                            <p class="text-xs text-yt-subtext mt-1 mb-3">${item.desc}</p>
+                        </div>
+                        <button onclick="buyGear('${item.id}')" ${isMax ? 'disabled' : ''} 
+                            class="w-full py-2 px-3 rounded-lg text-xs font-bold transition ${isMax ? 'bg-yt-card text-yt-subtext cursor-not-allowed' : 'bg-yt-blue hover:bg-blue-500 text-black'}">
+                            ${isMax ? 'Level Maksimal' : 'Upgrade • ' + formatRupiah(currentCost)}
+                        </button>
+                    </div>
+                `;
+            });
+
+            const teamContainer = document.getElementById('teamList');
+            teamContainer.innerHTML = '';
+
+            gameState.team.forEach(member => {
+                teamContainer.innerHTML += `
+                    <div class="bg-yt-bg border border-yt-border rounded-xl p-3.5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center text-sm">
+                                    <i class="fa-solid ${member.icon}"></i>
+                                </div>
+                                <span class="text-[10px] text-yt-subtext">Gaji: ${formatRupiah(member.dailySalary)}/upload</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-white">${member.name}</h4>
+                            <p class="text-xs text-yt-subtext mt-1 mb-3">${member.desc}</p>
+                        </div>
+                        <button onclick="hireTeam('${member.id}')" ${member.hired ? 'disabled' : ''} 
+                            class="w-full py-2 px-3 rounded-lg text-xs font-bold transition ${member.hired ? 'bg-yt-green/20 text-yt-green border border-yt-green/30 cursor-default' : 'bg-purple-600 hover:bg-purple-500 text-white'}">
+                            ${member.hired ? '<i class="fa-solid fa-check mr-1"></i> Sudah Direkrut' : 'Rekrut • ' + formatRupiah(member.cost)}
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function buyGear(id) {
+            const item = gameState.gear.find(g => g.id === id);
+            if (!item || item.level >= item.maxLevel) return;
+
+            const cost = Math.floor(item.baseCost * Math.pow(1.6, item.level));
+            if (gameState.money < cost) {
+                showToast('Saldo uang tidak cukup untuk upgrade peralatan ini!', 'error');
+                return;
+            }
+
+            gameState.money -= cost;
+            item.level += 1;
+            renderShop();
+            updateUI();
+            showToast(`Berhasil upgrade ${item.name} ke Level ${item.level}!`, 'success');
+        }
+
+        function hireTeam(id) {
+            const member = gameState.team.find(t => t.id === id);
+            if (!member || member.hired) return;
+
+            if (gameState.money < member.cost) {
+                showToast('Saldo tidak cukup untuk membayar biaya rekrutmen!', 'error');
+                return;
+            }
+
+            gameState.money -= member.cost;
+            member.hired = true;
+            renderShop();
+            updateProductionCost();
+            updateUI();
+            showToast(`Berhasil merekrut ${member.name}!`, 'success');
+        }
+
+        // --- SPONSORSHIPS & RANDOM EVENTS ---
+        function triggerRandomEventsAndSponsors() {
+            const hasManager = gameState.team.find(t => t.id === 'manager').hired;
+            const sponsorChance = hasManager ? 0.45 : 0.25;
+
+            // Cek Tawaran Sponsor jika belum ada yang aktif & subs >= 500
+            if (!gameState.activeSponsor && gameState.subs >= 500 && Math.random() < sponsorChance) {
+                const baseOffer = Math.max(250000, Math.floor(gameState.subs * 120 * (hasManager ? 1.4 : 1)));
+                const isRisky = Math.random() > 0.65;
+
+                gameState.activeSponsor = {
+                    brand: isRisky ? "Aplikasi Trading Instan X" : "Brand Kopi & Gadget Lokal",
+                    payout: isRisky ? baseOffer * 2.2 : baseOffer,
+                    isRisky: isRisky,
+                    desc: isRisky 
+                        ? "Bayaran sangat besar, namun produk ini agak kontroversial dan berisiko menurunkan reputasi channelmu (-15%)." 
+                        : "Brand terpercaya dan aman untuk audiensmu. Meningkatkan reputasi (+3%)."
+                };
+                renderSponsorBox();
+                showToast('📩 Ada tawaran Endorsement baru masuk!', 'info');
+                return;
+            }
+
+            // Event Acak Harian (18% peluang)
+            if (Math.random() < 0.18) {
+                const events = [
+                    {
+                        title: "Algoritma Berubah Drastis!",
+                        desc: "Platform baru saja memperbarui sistem rekomendasi. Video bertema niche kamu sedang sangat dicari penonton!",
+                        icon: "fa-chart-line",
+                        color: "text-yt-green",
+                        actionText: "Manfaatkan Momentum (+10% Reputasi)",
+                        effect: () => { gameState.reputation = Math.min(100, gameState.reputation + 10); }
+                    },
+                    {
+                        title: "Klaim Hak Cipta Musik Latar!",
+                        desc: "Salah satu musik latar di videomu terkena klaim hak cipta. Sebagian pendapatan AdSense terpotong.",
+                        icon: "fa-copyright",
+                        color: "text-yt-red",
+                        actionText: "Terima Potongan (-Rp 150.000)",
+                        effect: () => { gameState.money = Math.max(0, gameState.money - 150000); }
+                    },
+                    {
+                        title: "Diajak Kolaborasi Kreator Besar!",
+                        desc: "Seorang YouTuber ternama menyukai gaya penceritaanmu dan mengajakmu tampil di podcast-nya!",
+                        icon: "fa-user-plus",
+                        color: "text-yt-blue",
+                        actionText: "Terima Kolaborasi (+2.500 Subs)",
+                        effect: () => { gameState.subs += 2500; }
+                    }
+                ];
+
+                const ev = events[Math.floor(Math.random() * events.length)];
+                openEventModal(ev);
+            }
+        }
+
+        function renderSponsorBox() {
+            const box = document.getElementById('sponsorBox');
+            const badge = document.getElementById('sponsorBadge');
+
+            if (!gameState.activeSponsor) {
+                badge.textContent = "Menunggu Tawaran";
+                badge.className = "text-[11px] bg-yt-bg px-2 py-0.5 rounded text-yt-subtext";
+                box.innerHTML = `<p class="text-xs text-yt-subtext">Terus upload video dan kumpulkan subscriber. Brand akan menghubungimu untuk kerjasama berbayar!</p>`;
+                return;
+            }
+
+            const sp = gameState.activeSponsor;
+            badge.textContent = "1 Tawaran Aktif";
+            badge.className = "text-[11px] bg-yt-green/20 text-yt-green px-2 py-0.5 rounded font-bold";
+
+            box.innerHTML = `
+                <div class="text-left">
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-sm text-white">${sp.brand}</h4>
+                        <span class="text-xs font-extrabold text-yt-green">${formatRupiah(sp.payout)}</span>
+                    </div>
+                    <p class="text-xs text-yt-subtext mb-3">${sp.desc}</p>
+                    <div class="flex gap-2">
+                        <button onclick="handleSponsor(true)" class="flex-1 bg-yt-green hover:bg-green-600 text-black font-bold py-2 px-3 rounded-lg text-xs transition">
+                            Terima Endorse
+                        </button>
+                        <button onclick="handleSponsor(false)" class="bg-yt-card hover:bg-yt-hover border border-yt-border text-yt-subtext font-semibold py-2 px-3 rounded-lg text-xs transition">
+                            Tolak
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleSponsor(accept) {
+            if (!gameState.activeSponsor) return;
+            const sp = gameState.activeSponsor;
+
+            if (accept) {
+                gameState.money += sp.payout;
+                gameState.totalEarned += sp.payout;
+                if (sp.isRisky) {
+                    gameState.reputation = Math.max(10, gameState.reputation - 15);
+                    showToast(`Endorse diterima (+${formatRupiah(sp.payout)}), namun netizen mengkritik produknya (-15% Reputasi).`, 'error');
+                } else {
+                    gameState.reputation = Math.min(100, gameState.reputation + 3);
+                    showToast(`Kerjasama sukses! Saldo bertambah +${formatRupiah(sp.payout)}`, 'success');
+                }
+            } else {
+                showToast('Tawaran sponsor ditolak.', 'info');
+            }
+
+            gameState.activeSponsor = null;
+            renderSponsorBox();
+            updateUI();
+        }
+
+        function openEventModal(ev) {
+            const modal = document.getElementById('eventModal');
+            document.getElementById('eventIcon').innerHTML = `<i class="fa-solid ${ev.icon} ${ev.color}"></i>`;
+            document.getElementById('eventTitle').textContent = ev.title;
+            document.getElementById('eventDesc').textContent = ev.desc;
+            
+            const actionsDiv = document.getElementById('eventActions');
+            actionsDiv.innerHTML = `
+                <button id="btnEventConfirm" class="w-full bg-yt-blue hover:bg-blue-400 text-black font-bold py-2.5 px-4 rounded-xl text-sm transition">
+                    ${ev.actionText}
+                </button>
+            `;
+
+            document.getElementById('btnEventConfirm').onclick = () => {
+                ev.effect();
+                updateUI();
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // --- MILESTONES & PLAY BUTTONS ---
+        function checkMilestones() {
+            // Silver: 100K
+            if (!gameState.awards.silver && gameState.subs >= 100000) {
+                gameState.awards.silver = true;
+                gameState.money += 10000000;
+                unlockAwardUI('award-silver');
+                document.getElementById('verifiedBadge').classList.remove('hidden');
+                showToast('🏆 SELAMAT! Kamu meraih SILVER PLAY BUTTON (100K Subs) + Bonus Rp 10 Juta!', 'success');
+            }
+            // Gold: 1M
+            if (!gameState.awards.gold && gameState.subs >= 1000000) {
+                gameState.awards.gold = true;
+                gameState.money += 50000000;
+                unlockAwardUI('award-gold');
+                showToast('🏆 LUAR BIASA! Kamu meraih GOLD PLAY BUTTON (1 Juta Subs) + Bonus Rp 50 Juta!', 'success');
+            }
+            // Diamond: 10M
+            if (!gameState.awards.diamond && gameState.subs >= 10000000) {
+                gameState.awards.diamond = true;
+                gameState.money += 250000000;
+                unlockAwardUI('award-diamond');
+                showToast('💎 LEGENDA! Kamu meraih DIAMOND PLAY BUTTON (10 Juta Subs) + Bonus Rp 250 Juta!', 'success');
+            }
+        }
+
+        function unlockAwardUI(elementId) {
+            const el = document.getElementById(elementId);
+            el.classList.remove('opacity-50');
+            el.classList.add('border-amber-400', 'shadow-lg');
+            const badge = el.querySelector('.status-badge');
+            badge.textContent = 'Diraih!';
+            badge.className = 'inline-block mt-2 text-[10px] px-2 py-0.5 rounded bg-yt-green/20 text-yt-green font-bold status-badge';
+        }
+
+        // --- UI RENDERER & CHARTS ---
+        function updateUI() {
+            document.getElementById('statMoney').textContent = formatRupiah(gameState.money);
+            document.getElementById('statSubs').textContent = formatNumber(gameState.subs);
+            document.getElementById('statDay').textContent = gameState.day;
+            document.getElementById('statReputation').textContent = gameState.reputation + '%';
+            
+            document.getElementById('statEnergyText').textContent = gameState.energy + '%';
+            const energyBar = document.getElementById('statEnergyBar');
+            energyBar.style.width = gameState.energy + '%';
+            energyBar.className = `h-full transition-all duration-300 ${gameState.energy < 25 ? 'bg-yt-red' : 'bg-amber-400'}`;
+
+            // Analytics tab stats
+            document.getElementById('totalViewsStat').textContent = formatNumber(gameState.totalViews);
+            document.getElementById('totalVideosStat').textContent = gameState.videos.length;
+            document.getElementById('totalEarnedStat').textContent = formatRupiah(gameState.totalEarned);
+            document.getElementById('videoCountBadge').textContent = `${gameState.videos.length} Video`;
+
+            const monStatus = document.getElementById('monetizationStatus');
+            if (gameState.subs >= 1000) {
+                monStatus.textContent = "Aktif (Partner Program)";
+                monStatus.className = "font-bold text-xs mt-1.5 text-yt-green";
+            } else {
+                monStatus.textContent = `${gameState.subs}/1.000 Subs`;
+            }
+
+            renderVideoHistory();
+            renderViewsChart();
+        }
+
+        function renderVideoHistory() {
+            const container = document.getElementById('videoHistoryList');
+            if (gameState.videos.length === 0) return;
+
+            container.innerHTML = '';
+            gameState.videos.forEach(v => {
+                container.innerHTML += `
+                    <div class="bg-yt-bg border border-yt-border p-3 rounded-xl flex items-center justify-between gap-3 hover:border-neutral-600 transition">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${v.format === 'long' ? 'bg-yt-red/20 text-yt-red' : 'bg-yt-blue/20 text-yt-blue'}">
+                                    ${v.format === 'long' ? '16:9' : 'Shorts'}
+                                </span>
+                                ${v.isViral ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">🔥 VIRAL</span>' : ''}
+                                <span class="text-[10px] text-yt-subtext">Hari ke-${v.day}</span>
+                            </div>
+                            <h5 class="text-xs font-semibold text-white truncate" title="${v.title}">${v.title}</h5>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-xs font-bold text-white">${formatNumber(v.views)} views</div>
+                            <div class="text-[11px] font-semibold text-yt-green">+${formatRupiah(v.earnings)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderViewsChart() {
+            const chart = document.getElementById('viewsChartContainer');
+            if (gameState.videos.length === 0) return;
+
+            const recent = [...gameState.videos].slice(0, 7).reverse();
+            const maxViews = Math.max(...recent.map(v => v.views), 100);
+
+            chart.innerHTML = '';
+            recent.forEach(v => {
+                const heightPct = Math.max(12, Math.round((v.views / maxViews) * 100));
+                chart.innerHTML += `
+                    <div class="flex-1 flex flex-col items-center justify-end h-full group relative">
+                        <div class="text-[9px] text-yt-subtext mb-1 opacity-0 group-hover:opacity-100 transition">${formatNumber(v.views)}</div>
+                        <div class="w-full max-w-[28px] rounded-t-md transition-all duration-500 ${v.isViral ? 'bg-gradient-to-t from-amber-600 to-amber-400' : 'bg-gradient-to-t from-yt-blue/60 to-yt-blue'}" 
+                             style="height: ${heightPct}%" title="${v.title}: ${formatNumber(v.views)} views"></div>
+                        <div class="text-[9px] text-yt-subtext mt-1">H-${v.day}</div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- TOAST NOTIFICATION SYSTEM ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            let borderClass = 'border-yt-border';
+            let iconHtml = '<i class="fa-solid fa-circle-info text-yt-blue"></i>';
+            
+            if (type === 'success') {
+                borderClass = 'border-yt-green/50';
+                iconHtml = '<i class="fa-solid fa-circle-check text-yt-green"></i>';
+            } else if (type === 'error') {
+                borderClass = 'border-yt-red/50';
+                iconHtml = '<i class="fa-solid fa-triangle-exclamation text-yt-red"></i>';
+            }
+
+            toast.className = `pointer-events-auto bg-yt-card border ${borderClass} text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `${iconHtml} <span class="flex-1 leading-relaxed">${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        // Inisialisasi awal biaya produksi
+        updateProductionCost();
+    </script>
+</body>
+</html>
